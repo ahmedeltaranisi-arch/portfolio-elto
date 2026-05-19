@@ -132,8 +132,6 @@ function initTestimonialsCarousel() {
   var cards = carousel.querySelectorAll(".testimonial-card");
   var totalCards = cards.length;
   var currentIndex = 0;
-  var autoTimer;
-
   function getCardsPerView() {
     if (window.innerWidth >= 1024) return 3;
     if (window.innerWidth >= 640) return 2;
@@ -184,31 +182,17 @@ function initTestimonialsCarousel() {
     });
   }
 
-  function startAutoPlay() {
-    autoTimer = setInterval(function () {
-      goTo(currentIndex + 1);
-    }, 4000);
-  }
-
-  function resetAutoPlay() {
-    clearInterval(autoTimer);
-    startAutoPlay();
-  }
-
   nextBtn.addEventListener("click", function () {
     goTo(currentIndex + 1);
-    resetAutoPlay();
   });
 
   prevBtn.addEventListener("click", function () {
     goTo(currentIndex - 1);
-    resetAutoPlay();
   });
 
   dots.forEach(function (dot) {
     dot.addEventListener("click", function () {
       goTo(parseInt(dot.getAttribute("data-index")));
-      resetAutoPlay();
     });
   });
 
@@ -219,7 +203,6 @@ function initTestimonialsCarousel() {
 
   setCardWidths();
   goTo(0);
-  startAutoPlay();
 }
 
 function initSettingsSidebar() {
